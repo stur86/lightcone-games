@@ -1,0 +1,19 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "lightcone-games",
+      "dependencies": {
+        "tom-select": "2.4.3",
+      },
+    },
+  },
+  "packages": {
+    "@orchidjs/sifter": ["@orchidjs/sifter@1.2.0", "", { "dependencies": { "@orchidjs/unicode-variants": "^1.1.2" } }, "sha512-8dj5FwOUzJJc/RhuQKQq8t4XPKcyuqU6RAL3N2C/o22EnvKY/wGWwBQSXrpFrpvCsINhScSzDiQx9ebrPG1A2A=="],
+
+    "@orchidjs/unicode-variants": ["@orchidjs/unicode-variants@1.2.2", "", {}, "sha512-Tfdm/fa2NN+75KwtkjpdOvUeaBOgZlyo08Ngb3m6UXe4ACPcKlgnX32vAI5lp39tlLdv2tXiRW0PPdbWyM5ieA=="],
+
+    "tom-select": ["tom-select@2.4.3", "", { "dependencies": { "@orchidjs/sifter": "^1.1.0", "@orchidjs/unicode-variants": "^1.1.2" } }, "sha512-MFFrMxP1bpnAMPbdvPCZk0KwYxLqhYZso39torcdoefeV/NThNyDu8dV96/INJ5XQVTL3O55+GqQ78Pkj5oCfw=="],
+  }
+}

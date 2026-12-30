@@ -1,0 +1,12 @@
+{
+  "name": "lightcone-games",
+  "private": true,
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "build": "bun scripts/build.js",
+    "dev": "bun run build && python3 -m http.server 8000 --directory site"
+  },
+  "dependencies": {
+    "tom-select": "2.4.3"
+  }
+}

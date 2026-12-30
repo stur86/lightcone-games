@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 36 900 900" fill="none" stroke="white" stroke-width="3">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .draw {stroke-dasharray:1; animation: draw var(--duration) ease-in-out var(--start) backwards}
+      .point {animation: appear .25s 1.65s backwards}
+      @keyframes draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+      @keyframes appear {from {opacity:0}}
+    }
+  </style>
+  <defs>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" stroke="#222" stroke-width="2"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="edge"><circle cx="540" cy="486" r="450" fill="url(#fade)" stroke="none"/></mask>
+  </defs>
+  <rect x="90" y="36" width="900" height="900" fill="url(#grid)" mask="url(#edge)" stroke="none"/>
+  <g stroke="#666" stroke-width="1.5">
+    <path d="M540 54V901 M123 208.5H957 M123 736H957" stroke-dasharray="14 8 3 8"/>
+    <path d="M226.5 158V268 M853.5 158V268 M201 165L226.5 208.5 M879 165L853.5 208.5"/>
+    <path d="M128 86h24m-12-12v24 M928 86h24m-12-12v24 M128 886h24m-12-12v24 M928 886h24m-12-12v24"/>
+  </g>
+  <path class="draw" pathLength="1" style="--start:0.100s;--duration:0.75s" d="M226.555 208.534 C226.555 168.722 366.889 136.448 540 136.448 C713.111 136.448 853.445 168.722 853.445 208.534 C853.445 248.346 713.111 280.62 540 280.62 C366.889 280.62 226.555 248.346 226.555 208.534 Z"/>
+  <path class="draw" pathLength="1" style="--start:0.780s;--duration:0.43s" d="M853.445 208.534 L540 736.305"/>
+  <path class="draw" pathLength="1" style="--start:1.120s;--duration:0.43s" d="M540 736.305 L226.555 208.534"/>
+  <circle class="point" cx="540" cy="736" r="16" fill="white"/>
+  <path class="draw" pathLength="1" style="--start:1.800s;--duration:0.3s" d="M540 736.305 L242.83 803.129"/>
+  <path class="draw" pathLength="1" style="--start:1.885s;--duration:0.3s" d="M540 736.305 L298.334 715.999"/>
+  <path class="draw" pathLength="1" style="--start:1.970s;--duration:0.3s" d="M540 736.305 L705.99 655.55"/>
+  <path class="draw" pathLength="1" style="--start:2.055s;--duration:0.3s" d="M540 736.305 L665.457 814.783"/>
+  <path class="draw" pathLength="1" style="--start:2.140s;--duration:0.3s" d="M540 736.305 L470.863 775.544"/>
+  <path class="draw" pathLength="1" style="--start:2.225s;--duration:0.3s" d="M540 736.305 L555.977 835.682"/>
+  <path class="draw" pathLength="1" style="--start:2.310s;--duration:0.3s" d="M540 736.305 L751.841 769.269"/>
+  <path class="draw" pathLength="1" style="--start:2.395s;--duration:0.3s" d="M399.288 686.388 L540 736.305"/>
+  <path class="point" fill="white" stroke="none" d="M358.753 149.645 L360.5 155.284 L359.545 155.58 L357.798 149.941 Z M363.995 166.563 L367.49 177.842 L366.534 178.138 L363.04 166.859 Z M370.984 189.122 L374.479 200.401 L373.524 200.697 L370.029 189.418 Z M377.974 211.68 L381.468 222.959 L380.513 223.255 L377.018 211.976 Z M384.963 234.238 L388.458 245.517 L387.503 245.813 L384.008 234.534 Z M391.953 256.796 L395.447 268.075 L394.492 268.371 L390.997 257.092 Z M398.942 279.354 L402.437 290.633 L401.481 290.929 L397.987 279.65 Z M405.931 301.912 L409.426 313.191 L408.471 313.487 L404.976 302.208 Z M412.921 324.471 L416.415 335.75 L415.46 336.046 L411.966 324.767 Z M419.91 347.029 L423.405 358.308 L422.45 358.604 L418.955 347.325 Z M426.9 369.587 L430.394 380.866 L429.439 381.162 L425.944 369.883 Z M433.889 392.145 L437.384 403.424 L436.429 403.72 L432.934 392.441 Z M440.878 414.703 L444.373 425.982 L443.418 426.278 L439.923 414.999 Z M447.868 437.261 L451.363 448.54 L450.407 448.836 L446.913 437.557 Z M454.857 459.82 L458.352 471.099 L457.397 471.395 L453.902 460.116 Z M461.847 482.378 L465.341 493.657 L464.386 493.953 L460.891 482.674 Z M468.836 504.936 L472.331 516.215 L471.376 516.511 L467.881 505.232 Z M475.826 527.494 L479.32 538.773 L478.365 539.069 L474.87 527.79 Z M482.815 550.052 L486.31 561.331 L485.354 561.627 L481.86 550.348 Z M489.804 572.61 L493.299 583.89 L492.344 584.185 L488.849 572.906 Z M496.794 595.169 L500.288 606.448 L499.333 606.744 L495.839 595.465 Z M503.783 617.727 L507.278 629.006 L506.323 629.302 L502.828 618.023 Z M510.773 640.285 L514.267 651.564 L513.312 651.86 L509.817 640.581 Z M517.762 662.843 L521.257 674.122 L520.302 674.418 L516.807 663.139 Z M524.751 685.401 L528.246 696.68 L527.291 696.976 L523.796 685.697 Z M531.741 707.959 L535.236 719.239 L534.28 719.534 L530.786 708.255 Z M538.73 730.518 L540.478 736.157 L539.522 736.453 L537.775 730.814 Z"/>
+</svg>
