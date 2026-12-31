@@ -1,5 +1,13 @@
 const games = [
   {
+    title: 'Parsec Empires', slug: 'parsec-empires', featured: true,
+    tags: ['Strategy', 'Sci-fi', 'Physics', 'Multiplayer', 'AI-assisted'],
+    intro: 'A minimalistic 4X RTS game where speed of light matters. A star six light-years away shows you the battle as it was six years ago. Your orders will take another six years to get there. Where do you send your fleet?',
+    details: 'Command a fleet from your home star. Capture systems to build ships and set standing orders to keep reinforcements moving while you wait for news. Hunt down the swarm’s nests solo or with a friend, or face each other in a race to capture the other player’s home star.',
+    play: 'https://stur86.github.io/parsec-empires/',
+    source: 'https://github.com/stur86/parsec-empires'
+  },
+  {
     title: 'Zig-Zag Hero', slug: 'zig-zag-hero',
     tags: ['Arcade', 'Shooter', 'Survivor-like', 'AI-assisted'],
     intro: 'A 1D combo-based survivors-like. Dodge bullets and unleash skills with just two directions.',
@@ -27,7 +35,9 @@ function openGame(game) {
     <div><h2 id="title">${game.title}</h2>
     <div class="tags">${tags(game)}</div>
     <p>${game.intro}</p><p>${game.details}</p>
-    <div class="social"><a class="cta" href="https://lightcone-games.itch.io/${game.slug}">Play on itch.io ↗</a>
+    <div class="social">
+    <a class="cta" href="${game.play || `https://lightcone-games.itch.io/${game.slug}`}">${game.play ? 'Play in browser' : 'Play on itch.io'} ↗</a>
+    ${game.source ? `<a href="${game.source}">View on GitHub ↗</a>` : ''}
     ${game.extra ? `<a href="${game.extra}">Play on Wavedash ↗</a>` : ''}</div></div>`
   dialog.setAttribute('aria-labelledby','title')
   dialog.showModal()
@@ -43,6 +53,7 @@ function render() {
     if (search && !normalize(haystack).includes(normalize(search.value))) continue
     if (!required.every(tag => game.tags.includes(tag))) continue
     const card = document.createElement('button')
+    if (game.featured) card.classList.add('featured')
     card.innerHTML = `<strong>${game.title}</strong>${cover(game)}
       <span class="tags">${tags(game)}</span><span class="summary">${game.intro}</span>`
     card.onclick = () => openGame(game)
