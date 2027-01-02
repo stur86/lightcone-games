@@ -46,9 +46,33 @@ function openGame(game) {
     ${game.source ? `<a href="${game.source}">View on GitHub ↗</a>` : ''}
     ${game.extra ? `<a href="${game.extra}">Play on Wavedash ↗</a>` : ''}</div></div>`
   dialog.setAttribute('aria-labelledby','title')
-  dialog.showModal()
+  if (!dialog.open) dialog.showModal()
 }
-document.querySelector('#close').onclick = () => dialog.close()
+
+function syncGameFromUrl() {
+  const slug = new URL(location.href).searchParams.get('game')
+  const game = games.find(game => game.slug === slug)
+  if (game) openGame(game)
+  else dialog.close()
+}
+
+function dismissGame() {
+  dialog.close()
+  if (history.state?.gameOpenedFromCard) {
+    history.back()
+  } else {
+    const url = new URL(location.href)
+    url.searchParams.delete('game')
+    history.replaceState(history.state, '', url)
+  }
+}
+
+document.querySelector('#close').onclick = dismissGame
+dialog.addEventListener('cancel', event => {
+  event.preventDefault()
+  dismissGame()
+})
+window.addEventListener('popstate', syncGameFromUrl)
 
 function render() {
   const required = selected()
@@ -62,7 +86,12 @@ function render() {
     if (game.featured) card.classList.add('featured')
     card.innerHTML = `<strong>${game.title}</strong>${cover(game)}
       <span class="tags">${tags(game)}</span><span class="summary">${game.intro}</span>`
-    card.onclick = () => openGame(game)
+    card.onclick = () => {
+      const url = new URL(location.href)
+      url.searchParams.set('game', game.slug)
+      history.pushState({ gameOpenedFromCard: true }, '', url)
+      syncGameFromUrl()
+    }
     cards.append(card)
   }
   if (!cards.childElementCount) cards.textContent = 'No games match. Try another search or tag.'
@@ -83,3 +112,4 @@ if (filter) {
   })
 }
 render()
+syncGameFromUrl()
