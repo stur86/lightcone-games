@@ -8,6 +8,12 @@ const games = [
     source: 'https://github.com/stur86/parsec-empires'
   },
   {
+    title: 'Kill Run', slug: 'kill-run',
+    tags: ['Arcade', 'Shooter', 'Sci-fi', 'AI-assisted'],
+    intro: 'A fast-paced space runner. Fly through trenches and tunnels, dodge asteroids, and weave through enemy fire.',
+    details: 'Pilot your ship through five procedurally generated level types with adjustable difficulty and controller support. Choose a song from your own library to set the soundtrack and the length of the run. Available for Windows and Linux.'
+  },
+  {
     title: 'Zig-Zag Hero', slug: 'zig-zag-hero',
     tags: ['Arcade', 'Shooter', 'Survivor-like', 'AI-assisted'],
     intro: 'A 1D combo-based survivors-like. Dodge bullets and unleash skills with just two directions.',
